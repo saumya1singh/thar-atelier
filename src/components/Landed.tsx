@@ -1,0 +1,8 @@
+import { DESTINATIONS, landedCost } from '../config/duties';
+import { useLanded, useStore } from '../lib/store';
+export function CountrySelect({ id = 'country' }: { id?: string }) { const { country, setCountry } = useStore(); return <div><label className="lbl" htmlFor={id}>Shipping country</label><select id={id} autoComplete="country" value={country} onChange={e => setCountry(e.target.value)} className="field cursor-pointer">{DESTINATIONS.map(d => <option key={d.code} value={d.code}>{d.name}</option>)}</select></div>; }
+export default function Landed({ subtotal, note = true }: { subtotal: number; note?: boolean }) {
+  const { country, fmt } = useStore(); const l = landedCost(subtotal, country), v = useLanded(l), pc = (n: number) => `${+(n * 100).toFixed(1)}%`;
+  const Row = ({ k, n, sub }: { k: string; n: number; sub?: string }) => <div className="flex justify-between gap-4 py-2"><dt>{k}{sub && <span className="text-ink-mute text-[15px]"> {sub}</span>}</dt><dd className="tabular-nums whitespace-nowrap">{n === 0 && k !== 'Items' ? (k.startsWith('Express') ? 'Free' : 'None') : fmt(n)}</dd></div>;
+  return <div><dl><Row k="Items" n={v.items} /><Row k="Express shipping" sub={`${l.dest.days} working days`} n={v.shipping} /><Row k="Import duty" sub={l.duty ? pc(l.dest.duty) : undefined} n={v.duty} /><Row k={l.dest.taxName[0].toUpperCase() + l.dest.taxName.slice(1)} sub={l.tax ? pc(l.dest.tax) : undefined} n={v.tax} /><div className="flex justify-between gap-4 pt-4 mt-2 border-t border-ink text-xl"><dt>Landed total</dt><dd className="tabular-nums" data-testid="total">{fmt(v.total)}</dd></div></dl>{note && <p className="mt-3 text-[15px] text-ink-mute">{l.dest.note} Rates are estimates for demonstration.</p>}</div>;
+}

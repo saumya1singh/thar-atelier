@@ -1,0 +1,10 @@
+import { StrictMode } from 'react';
+import { createRoot } from 'react-dom/client';
+import { HashRouter } from 'react-router-dom';
+import '@fontsource-variable/cormorant-garamond/wght.css';
+import '@fontsource-variable/cormorant-garamond/wght-italic.css';
+import '@fontsource-variable/jost/wght.css';
+import './index.css';
+import { StoreProvider } from './lib/store';
+import App from './App';
+createRoot(document.getElementById('root')!).render(<StrictMode><HashRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}><StoreProvider><App /></StoreProvider></HashRouter></StrictMode>);

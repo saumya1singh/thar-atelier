@@ -1,0 +1,25 @@
+@tailwind base; @tailwind components; @tailwind utilities;
+@layer base {
+  html { -webkit-text-size-adjust: 100%; }
+  body { @apply bg-sand-50 text-ink font-sans antialiased; font-size: 17px; line-height: 1.6; overflow-x: hidden; }
+  h1, h2, h3 { @apply font-serif; font-weight: 500; line-height: 1.08; text-wrap: balance; letter-spacing: -.01em; }
+  p { text-wrap: pretty; }
+  :focus-visible { outline: 2px solid #80602A; outline-offset: 3px; }
+  input, select, textarea { font-size: 16px; }
+  button { touch-action: manipulation; }
+}
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-[1320px] px-5 md:px-10; }
+  .btn { @apply inline-flex items-center justify-center gap-2 min-h-[50px] px-7 text-[15px] tracking-wide transition-colors duration-300 disabled:opacity-45 disabled:cursor-not-allowed whitespace-nowrap; }
+  .btn-dark { @apply btn bg-ink text-sand-50 hover:bg-gold-deep; }
+  .btn-line { @apply btn border border-ink hover:bg-ink hover:text-sand-50; }
+  .field { @apply w-full min-h-[50px] bg-transparent border border-sand-500 px-4 py-3 placeholder:text-ink-mute focus:border-ink outline-none focus:ring-1 focus:ring-ink rounded-none; }
+  .lbl { @apply block text-[15px] mb-1.5 text-ink-soft; }
+  .link { @apply underline underline-offset-4 decoration-gold decoration-1 hover:decoration-2; }
+  .prose-lux h2 { @apply text-3xl md:text-4xl mt-14 mb-4; } .prose-lux h3 { @apply text-2xl mt-8 mb-2; } .prose-lux p, .prose-lux li { @apply text-ink-soft mb-4 max-w-[66ch]; } .prose-lux ul { @apply list-disc pl-5; }
+}
+.rise { animation: rise .9s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes rise { from { opacity: 0; transform: translateY(18px); } }
+.heroimg { animation: slow 16s ease-out both; } @keyframes slow { from { transform: scale(1.07); } }
+.dots i { animation: blink 1.2s infinite; } .dots i:nth-child(2) { animation-delay: .2s; } .dots i:nth-child(3) { animation-delay: .4s; } @keyframes blink { 50% { opacity: .15; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }

@@ -1,0 +1,6 @@
+import { Link } from 'react-router-dom';
+import { LOOKS } from '../config/looks';
+import { useStore } from '../lib/store';
+import { Img, PageHead, useTitle } from '../components/Ui';
+const SPAN = ['md:col-span-7', 'md:col-span-5 md:mt-40', 'md:col-span-5', 'md:col-span-7 md:mt-24', 'md:col-span-6', 'md:col-span-6 md:mt-32', 'md:col-span-7', 'md:col-span-5 md:mt-40'];
+export default function Lookbook() { useTitle('Lookbook'); const { product, money } = useStore(); return <><PageHead title="The lookbook">Spring/Summer '27 Global Capsule. Eight looks for five cities, set among the arches of an imagined desert house.</PageHead><div className="wrap grid md:grid-cols-12 gap-x-8 gap-y-16 md:gap-y-20">{LOOKS.map((l, i) => <figure key={l.img} className={SPAN[i]}><Img src={l.img} alt={`${l.title}. ${l.text}`} w={1080} eager={i === 0} className="w-full h-auto" /><figcaption className="mt-5 max-w-[48ch]"><h2 className="text-3xl md:text-4xl">{l.title}, {l.place}</h2><p className="mt-2 text-ink-soft">{l.text}</p><p className="mt-3 flex flex-col items-start">{l.items.map(id => { const p = product(id); return <Link key={id} to={`/product/${p.slug}`} className="link py-1">{p.name}, {money(p.price)}</Link>; })}</p></figcaption></figure>)}</div><div className="wrap mt-24 text-center"><Link to="/shop" className="btn-dark">Shop the capsule</Link></div></>; }
