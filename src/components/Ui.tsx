@@ -37,8 +37,8 @@ export function ProductCard({ p, eager }: { p: Product; eager?: boolean }) {
   </article>;
 }
 export function Newsletter({ dark = false }: { dark?: boolean }) {
-  const { signups, setSignups } = useStore(); const [e, setE] = useState(''), [err, setErr] = useState(''), [ok, setOk] = useState(false);
-  if (ok) return <p role="status" className="flex items-center gap-3 text-lg"><Icon n="check" /> You are on the list. We will write before the drop.</p>;
+  const { signups, setSignups, live } = useStore(); const [e, setE] = useState(''), [err, setErr] = useState(''), [ok, setOk] = useState(false);
+  if (ok) return <p role="status" className="flex items-center gap-3 text-lg"><Icon n="check" /> You are on the list. We will write before {live ? 'the next' : 'the'} drop.</p>;
   return <form noValidate onSubmit={ev => { ev.preventDefault(); if (!validEmail(e)) { setErr('Enter an email address like name@example.com.'); return; } const m = e.trim().toLowerCase(); if (!signups.some(s => s.email === m)) setSignups([{ email: m, at: Date.now() }, ...signups]); setOk(true); }}>
     <div className="flex flex-col sm:flex-row gap-3"><label className="flex-1"><span className="sr-only">Email address</span><input type="email" autoComplete="email" value={e} onChange={x => { setE(x.target.value); setErr(''); }} aria-invalid={!!err} placeholder="Email address" className={`field ${dark ? 'border-sand-300/50 text-sand-50 placeholder:text-sand-300 focus:border-gold-light focus:ring-gold-light' : ''}`} /></label>
       <button className={`btn ${dark ? 'bg-gold-light text-ink hover:bg-sand-50' : 'bg-ink text-sand-50 hover:bg-gold-deep'}`}>Join the list</button></div>

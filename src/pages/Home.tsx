@@ -31,6 +31,6 @@ export default function Home() {
       <Link to="/craft" className="btn mt-12 border border-gold-light text-gold-light hover:bg-gold-light hover:text-ink">Read about our craft</Link></div></section>
 
     <section className="wrap pt-24 md:pt-36 grid md:grid-cols-2 gap-10 md:gap-20 items-center"><div><h2 className="text-4xl md:text-6xl">Tell us where you are going</h2><p className="mt-4 text-lg text-ink-soft max-w-[46ch]">A gallery in Soho, a rooftop in Dubai, a cold week in Paris. Our Cultural Stylist builds the look, explains the story and suggests your size.</p><Link to="/stylist" className="btn-dark mt-7">Ask the stylist</Link></div>
-      <div className="bg-sand-200 p-7 md:p-12"><h2 className="text-3xl md:text-4xl">Join the list</h2><p className="mt-3 mb-6 text-ink-soft">One letter before the drop, and one when it opens.</p><Newsletter /></div></section>
+      <div className="bg-sand-200 p-7 md:p-12"><h2 className="text-3xl md:text-4xl">Join the list</h2><p className="mt-3 mb-6 text-ink-soft">{live ? 'One letter before the next drop, and one when it opens.' : 'One letter before the drop, and one when it opens.'}</p><Newsletter /></div></section>
   </>;
 }

@@ -18,6 +18,8 @@ export interface Order { id: string; at: number; name: string; email: string; ad
 export interface Signup { email: string; at: number }
 export interface Message { name: string; email: string; topic: string; body: string; at: number }
 type Overrides = Record<string, { price?: number; stock?: Partial<Record<Size, number>> }>;
+/** The /live/ copy of the site always shows the shop as it looks after the drop. */
+const LIVE_PREVIEW = /\/live(\/|$)/.test(location.pathname);
 export type DropMode = 'auto' | 'soon' | 'live';
 
 function useStoreValue() {
@@ -64,7 +66,7 @@ function useStoreValue() {
   const setQty = useCallback((id: string, size: Size, qty: number) => setCart(c => qty < 1 ? c.filter(l => !(l.id === id && l.size === size)) : c.map(l => l.id === id && l.size === size ? { ...l, qty: Math.min(qty, Math.max(1, product(id).stock[size])) } : l)), [product, setCart]);
   const toggleWish = useCallback((id: string) => { const has = wishlist.includes(id); setWishlist(has ? wishlist.filter(x => x !== id) : [...wishlist, id]); say(has ? 'Removed from your wishlist' : 'Saved to your wishlist', has ? undefined : ['View wishlist', '/wishlist']); }, [wishlist, setWishlist, say]);
   const bestSize = useCallback((id: string): Size | null => { const s = product(id).stock; if (mySize && s[mySize] > 0) return mySize; if (s.M > 0) return 'M'; return SIZES.find(z => s[z] > 0) ?? null; }, [product, mySize]);
-  const live = mode === 'live' || (mode === 'auto' && passed);
+  const live = LIVE_PREVIEW || mode === 'live' || (mode === 'auto' && passed);
   const lines = useMemo(() => cart.filter(l => PRODUCTS.some(p => p.id === l.id)), [cart]);
   const subtotal = lines.reduce((s, l) => s + product(l.id).price * l.qty, 0);
   const count = lines.reduce((s, l) => s + l.qty, 0);

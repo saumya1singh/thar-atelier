@@ -15,3 +15,8 @@ Demonstration luxury storefront for the Spring/Summer '27 Global Capsule. Static
 npm install
 npm run dev
 ```
+
+## Two links
+
+- `/thar-atelier/` counts down, then goes live by itself at 00:00 IST on 1 January 2027.
+- `/thar-atelier/live/` always shows the shop as it looks after the drop. `scripts/live-page.mjs` creates it during the build.
