@@ -8,7 +8,8 @@ Demonstration luxury storefront for the Spring/Summer '27 Global Capsule. Static
 - `src/config/` holds products, currencies, sizes, duties and looks.
 - `src/lib/stylist.ts` is the concierge: a keyless online model with an 8 second limit, and a built-in rule-based stylist behind it.
 - Cart, orders, signups and admin edits live in the visitor's own `localStorage`. The admin passcode is a convenience, not security.
-- All imagery is original. `art/` contains the motifs and the ray-marched garment renderer: `node art/run.mjs '.' public/img` (macOS, Google Chrome).
+- Product and 360° images come from the ray-marched garment renderer in `art/`: `node art/run.mjs` (macOS, Google Chrome).
+- Campaign, lookbook and share images (`public/img/looks`, `public/img/og.jpg`) are AI-generated models wearing those garments. The renderer skips them by default; passing `'.'` would overwrite them with mannequin renders.
 
 ```bash
 npm install

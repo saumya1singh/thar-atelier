@@ -7,14 +7,14 @@ const CRAFTS = [['pichwai', 'Pichwai', 'Nathdwara', 'Temple cloths of lotus pond
 export default function Home() {
   useTitle(''); const { live, products } = useStore();
   return <>
-    <section className="relative overflow-hidden bg-[#DCC296] md:min-h-[min(860px,calc(100svh-116px))] md:flex md:items-center">
-      <div className="hidden md:block absolute inset-0 overflow-hidden"><img src={img('looks/hero.webp')} alt="Three looks from the capsule standing before sandstone arches in the desert" width={2000} height={1125} loading="lazy" className="heroimg w-full h-full object-cover object-[100%_60%]" /><div className="absolute inset-0 bg-gradient-to-r from-[#EAD7B4] from-5% via-[#E6D0A8]/75 via-[26%] to-transparent to-[42%]" /></div>
-      <div className="wrap relative py-10 md:py-16"><div className="md:max-w-[40%] lg:max-w-[34%]">
+    <section className="relative overflow-hidden bg-[#DCC296] xl:min-h-[min(860px,calc(100svh-116px))] xl:flex xl:items-center">
+      <div className="hidden xl:block absolute inset-0 overflow-hidden"><img src={img('looks/hero.webp')} alt="Three models wearing the capsule before sandstone arches in the desert" width={1680} height={944} loading="lazy" className="heroimg w-full h-full object-cover object-[100%_60%]" /><div className="absolute inset-0 bg-gradient-to-r from-[#EAD7B4] from-5% via-[#E6D0A8]/75 via-[26%] to-transparent to-[42%]" /></div>
+      <div className="wrap relative py-10 md:py-16"><div className="xl:max-w-[34%]">
         <h1 className="rise"><span className="block text-[3.35rem] sm:text-7xl lg:text-[5.4rem] leading-[.92] tracking-[-.02em]">THAR ATELIER</span><span className="sr-only"> — </span><span className="block font-sans text-[15px] sm:text-lg tracking-[.08em] mt-5 leading-snug">SPRING/SUMMER '27 GLOBAL CAPSULE</span></h1>
         <p className="mt-5 text-lg max-w-[36ch] rise" style={{ animationDelay: '.12s' }}>Bombers, trench coats and streetwear that carry the painted walls and printed cloth of Rajasthan.</p>
         <div className="mt-8 rise" style={{ animationDelay: '.24s' }}>{live ? <p className="font-serif text-3xl">The drop is live.</p> : <><p className="mb-3">Drops 1 January 2027, 00:00 IST</p><Countdown /></>}</div>
         <div className="mt-9 flex flex-wrap gap-3 rise" style={{ animationDelay: '.36s' }}><Link to="/shop" className="btn-dark">{live ? 'Shop the drop' : 'Pre-order now'}</Link><Link to="/lookbook" className="btn-line">See the lookbook</Link></div></div></div>
-      <img src={img('looks/hero-m.webp')} alt="Three looks from the capsule standing before sandstone arches in the desert" width={900} height={1500} loading="lazy" className="md:hidden w-full aspect-[4/5] object-cover object-[50%_88%]" />
+      <picture className="xl:hidden"><source media="(min-width: 768px)" srcSet={img('looks/hero.webp')} /><img src={img('looks/hero-m.webp')} alt="Three models wearing the capsule before sandstone arches in the desert" width={900} height={1029} loading="lazy" className="w-full aspect-[7/8] md:aspect-video object-cover" /></picture>
     </section>
 
     <section className="wrap pt-20 md:pt-32"><div className="flex flex-wrap items-end justify-between gap-4 mb-10"><h2 className="text-4xl md:text-6xl max-w-[14ch]">Six pieces, one desert</h2><Link to="/shop" className="link text-lg">View all pieces</Link></div>
